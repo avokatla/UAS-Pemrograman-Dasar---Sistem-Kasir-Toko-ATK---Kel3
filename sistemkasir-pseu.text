@@ -1,0 +1,151 @@
+PROGRAM Sistem_Kasir_ATK_Alam_Jaya
+
+DEKLARASI
+    // Struktur data Barang, ItemKeranjang, dan Transaksi
+    daftarBarang : ARRAY OF OBJECT (id, nama, harga, stok)
+    riwayatTransaksi : ARRAY OF OBJECT (idTransaksi, items, totalBelanja, diskon, totalBayar)
+    berjalan : BOOLEAN <- TRUE
+    pilihan : STRING
+
+ALGORITMA UTAMA
+    INISIALISASI daftarBarang dengan 5 data awal ATK
+    INISIALISASI riwayatTransaksi sebagai array kosong
+
+    WHILE (berjalan = TRUE) DO
+        TAMPILKAN menu utama (1. Lihat Barang, 2. Transaksi, 3. Tambah Stok, 4. Laporan, 0. Keluar)
+        INPUT pilihan
+
+        SWITCH (pilihan)
+            CASE "1":
+                PANGGIL tampilkanDaftarBarang(daftarBarang)
+            CASE "2":
+                PANGGIL prosesTransaksi()
+            CASE "3":
+                PANGGIL tambahStokBarang()
+            CASE "4":
+                PANGGIL tampilkanLaporan()
+            CASE "0":
+                TAMPILKAN "Terima kasih telah menggunakan Sistem Kasir ATK Alam Jaya"
+                berjalan <- FALSE
+            DEFAULT:
+                TAMPILKAN "Pilihan menu tidak valid"
+        END SWITCH
+    END WHILE
+END PROGRAM
+
+------------------------------------------------------------------
+FUNGSI cariBarangById(id : STRING) -> OBJECT / UNDEFINED
+    FOR i <- 0 TO panjang(daftarBarang) - 1 DO
+        IF (HURUF_BESAR(daftarBarang[i].id) = HURUF_BESAR(id)) THEN
+            RETURN daftarBarang[i]
+        END IF
+    END FOR
+    RETURN UNDEFINED
+END FUNGSI
+
+------------------------------------------------------------------
+FUNGSI hitungDiskon(totalKotor : NUMBER) -> NUMBER
+    IF (totalKotor >= 100000) THEN
+        RETURN totalKotor * 0.05
+    ELSE
+        RETURN 0
+    END IF
+END FUNGSI
+
+------------------------------------------------------------------
+PROSEDUR prosesTransaksi()
+    keranjang : ARRAY OF OBJECT <- []
+    lanjutBeli : STRING <- "y"
+
+    PANGGIL tampilkanDaftarBarang(daftarBarang)
+
+    WHILE (HURUF_KECIL(lanjutBeli) = "y") DO
+        INPUT inputId
+        barangDitemukan <- PANGGIL cariBarangById(inputId)
+
+        IF (barangDitemukan = UNDEFINED) THEN
+            TAMPILKAN "Barang tidak ditemukan"
+            CONTINUE
+        END IF
+
+        INPUT jumlahBeli
+        IF (jumlahBeli <= 0 OR BUKAN_ANGKA(jumlahBeli)) THEN
+            TAMPILKAN "Jumlah beli tidak valid"
+            CONTINUE
+        END IF
+
+        IF (jumlahBeli > barangDitemukan.stok) THEN
+            TAMPILKAN "Stok tidak mencukupi"
+            CONTINUE
+        END IF
+
+        subtotal <- barangDitemukan.harga * jumlahBeli
+        TAMBAHKAN (barangDitemukan, jumlahBeli, subtotal) KE keranjang
+        barangDitemukan.stok <- barangDitemukan.stok - jumlahBeli
+
+        INPUT lanjutBeli ("Tambah barang lain? y/n")
+    END WHILE
+
+    IF (panjang(keranjang) = 0) THEN
+        TAMPILKAN "Transaksi dibatalkan"
+        RETURN
+    END IF
+
+    totalKotor <- 0
+    FOR EACH item IN keranjang DO
+        totalKotor <- totalKotor + item.subtotal
+    END FOR
+
+    diskon <- PANGGIL hitungDiskon(totalKotor)
+    totalAkhir <- totalKotor - diskon
+    TAMPILKAN totalKotor, diskon, totalAkhir
+
+    uangBayar <- 0
+    WHILE (uangBayar < totalAkhir) DO
+        INPUT uangBayar
+        IF (uangBayar < totalAkhir OR BUKAN_ANGKA(uangBayar)) THEN
+            TAMPILKAN "Uang pembayaran kurang atau tidak valid"
+        END IF
+    END WHILE
+
+    kembalian <- uangBayar - totalAkhir
+    SIMPAN data transaksi KE riwayatTransaksi
+    TAMPILKAN struk belanja lengkap beserta kembalian
+END PROSEDUR
+
+------------------------------------------------------------------
+PROSEDUR tambahStokBarang()
+    PANGGIL tampilkanDaftarBarang(daftarBarang)
+    INPUT id
+    barang <- PANGGIL cariBarangById(id)
+
+    IF (barang = UNDEFINED) THEN
+        TAMPILKAN "ID Barang tidak ditemukan"
+        RETURN
+    END IF
+
+    INPUT tambahan
+    IF (tambahan <= 0 OR BUKAN_ANGKA(tambahan)) THEN
+        TAMPILKAN "Jumlah tambahan harus lebih dari 0"
+        RETURN
+    END IF
+
+    barang.stok <- barang.stok + tambahan
+    TAMPILKAN "Stok berhasil diperbarui"
+END PROSEDUR
+
+------------------------------------------------------------------
+PROSEDUR tampilkanLaporan()
+    IF (panjang(riwayatTransaksi) = 0) THEN
+        TAMPILKAN "Belum ada transaksi hari ini"
+        RETURN
+    END IF
+
+    totalPendapatan <- 0
+    FOR EACH trx IN riwayatTransaksi DO
+        TAMPILKAN detail trx
+        totalPendapatan <- totalPendapatan + trx.totalBayar
+    END FOR
+
+    TAMPILKAN jumlah transaksi dan totalPendapatan
+END PROSEDUR
