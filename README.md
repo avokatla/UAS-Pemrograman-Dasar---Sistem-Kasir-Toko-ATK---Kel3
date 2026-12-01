@@ -18,7 +18,7 @@ Proyek UAS Project Based Learning — Mata Kuliah Dasar Pemrograman (Kelas TI). 
 Berdasarkan hasil survei dan wawancara langsung (*onsite visit*) di ATK Alam Jaya, ditemukan beberapa kendala operasional:
 1. Pencatatan transaksi penjualan masih dilakukan secara manual sehingga terkadang terdapat transaksi yang tidak tercatat.
 2. Pengecekan stok barang membutuhkan waktu karena pemilik harus memeriksa persediaan satu per satu secara langsung.
-3. Sering terjadi ketidaksesuaian antara jumlah stok sebenarnya dengan catatan karena stok tidak langsung diperbarui setelah barang terjual.
+3. Sering terjadi ketidaksesuaian antara jumlah stok yang sebenarnya dengan catatan karena stok tidak langsung diperbarui setelah barang terjual.
 4. Rekapitulasi total pendapatan harian harus dihitung ulang satu per satu dari tumpukan nota di akhir jam operasional.
 5. Pemantauan persediaan barang kurang efektif, terutama ketika jumlah dan jenis barang yang dikelola semakin banyak.
 
