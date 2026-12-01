@@ -6,8 +6,8 @@ Proyek UAS Project Based Learning — Mata Kuliah Dasar Pemrograman (Kelas TI). 
 * **Nama Kelompok:** [Kelompok 3]
 * **Anggota:**
   1. [Amelia Bela Ersanta] - [263140707111120]
-  2. [Intan Purnamasari] - [263140707111131]
-  3. [Shevania Rapmaulina Manurung] - [263140707111118]
+  3. [Intan Purnamasari] - [263140707111131]
+  4. [Shevania Rapmaulina Manurung] - [263140707111118]
 
 ## Profil Singkat Mitra
 * **Nama Usaha:** Toko Sumber Alam Jaya
